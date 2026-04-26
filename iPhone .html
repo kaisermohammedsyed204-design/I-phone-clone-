@@ -1,0 +1,174 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/>
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>iPhone Ultimate Max</title>
+    <style>
+        :root {
+            --bg-image: url('https://images.unsplash.com/photo-1616440347437-b1c73416efc2?q=80&w=2070');
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: -apple-system, sans-serif; }
+
+        body {
+            height: 100vh;
+            background: var(--bg-image) no-repeat center center/cover;
+            transition: background 0.5s ease;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .status-area { margin-top: 40px; text-align: center; color: white; flex-shrink: 0; text-shadow: 0 2px 10px rgba(0,0,0,0.5); }
+        #time { font-size: 70px; font-weight: 200; }
+
+        /* Full Grid Layout */
+        .screen-slider {
+            display: flex;
+            overflow-x: auto;
+            scroll-snap-type: x mandatory;
+            height: 70%;
+            scrollbar-width: none;
+        }
+        .screen-slider::-webkit-scrollbar { display: none; }
+
+        .page {
+            min-width: 100%;
+            scroll-snap-align: start;
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(4, 1fr); /* 4 rows of apps */
+            gap: 15px;
+            padding: 20px;
+            max-width: 450px;
+            margin: 0 auto;
+        }
+
+        .app { display: flex; flex-direction: column; align-items: center; cursor: pointer; color: white; }
+        .app img { 
+            width: 60px; height: 60px; 
+            border-radius: 14px; 
+            margin-bottom: 4px; 
+            box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        }
+        .app span { font-size: 10px; font-weight: 500; text-align: center; width: 65px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; }
+
+        /* Dock */
+        .dock {
+            position: absolute; bottom: 20px; width: 92%; max-width: 380px;
+            background: rgba(255, 255, 255, 0.3); backdrop-filter: blur(25px);
+            border-radius: 30px; padding: 12px; display: flex; justify-content: space-around;
+            left: 50%; transform: translateX(-50%);
+        }
+
+        /* Windows */
+        .app-window {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: white; display: none; flex-direction: column; z-index: 2000;
+        }
+        .app-header { height: 65px; padding: 30px 20px 10px; background: #f8f8f8; display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #ddd; }
+        iframe { width: 100%; height: calc(100% - 65px); border: none; }
+        .home-bar { width: 130px; height: 5px; background: #000; border-radius: 10px; position: absolute; bottom: 8px; left: 50%; transform: translateX(-50%); cursor: pointer; z-index: 3000; }
+        
+        .wallpaper-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; padding: 20px; }
+        .wallpaper-grid img { width: 100%; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
+        .wallpaper-grid img:hover { border-color: #007aff; }
+    </style>
+</head>
+<body>
+
+    <div class="status-area">
+        <div id="time">09:41</div>
+    </div>
+
+    <div class="screen-slider" id="slider">
+        <div class="page">
+            <div class="app" onclick="openApp('Wallpaper', 'wallpaper_app')"><img src="https://cdn-icons-png.flaticon.com/512/3593/3593922.png"><span>Wallpaper</span></div>
+            <div class="app" onclick="openApp('Settings', 'local_settings')"><img src="https://cdn-icons-png.flaticon.com/512/610/610120.png"><span>Settings</span></div>
+            <div class="app" onclick="openApp('MC Android', 'https://www.google.com/logos/2010/pacman10-i.html')"><img src="https://cdn-icons-png.flaticon.com/512/919/919851.png"><span>Minecraft</span></div>
+            <div class="app" onclick="openApp('YouTube', 'https://www.youtube.com/embed/dQw4w9WgXcQ')"><img src="https://cdn-icons-png.flaticon.com/512/1384/1384060.png"><span>YouTube</span></div>
+            <div class="app" onclick="openApp('Photos', 'local_photos')"><img src="https://cdn-icons-png.flaticon.com/512/10046/10046808.png"><span>Photos</span></div>
+            <div class="app" onclick="openApp('Camera', 'https://webcamtests.com/check')"><img src="https://cdn-icons-png.flaticon.com/512/685/685655.png"><span>Camera</span></div>
+            <div class="app" onclick="openApp('App Store', 'https://poki.com')"><img src="https://cdn-icons-png.flaticon.com/512/512/512395.png"><span>App Store</span></div>
+            <div class="app" onclick="openApp('Maps', 'https://www.bing.com/maps')"><img src="https://cdn-icons-png.flaticon.com/512/854/854878.png"><span>Maps</span></div>
+            <div class="app" onclick="openApp('Weather', 'https://www.accuweather.com')"><img src="https://cdn-icons-png.flaticon.com/512/1163/1163763.png"><span>Weather</span></div>
+            <div class="app" onclick="openApp('Calendar', 'https://calendar.google.com')"><img src="https://cdn-icons-png.flaticon.com/512/2693/2693507.png"><span>Calendar</span></div>
+            <div class="app" onclick="openApp('Clock', 'https://www.online-stopwatch.com')"><img src="https://cdn-icons-png.flaticon.com/512/2088/2088617.png"><span>Clock</span></div>
+            <div class="app" onclick="openApp('Calculator', 'https://www.desmos.com/scientific')"><img src="https://cdn-icons-png.flaticon.com/512/2344/2344132.png"><span>Calc</span></div>
+            <div class="app" onclick="openApp('Notes', 'local_notes')"><img src="https://cdn-icons-png.flaticon.com/512/3771/3771278.png"><span>Notes</span></div>
+            <div class="app" onclick="openApp('Reminders', 'local_notes')"><img src="https://cdn-icons-png.flaticon.com/512/4359/4359734.png"><span>Reminders</span></div>
+            <div class="app" onclick="openApp('Stocks', 'https://www.google.com/finance')"><img src="https://cdn-icons-png.flaticon.com/512/423/423616.png"><span>Stocks</span></div>
+            <div class="app" onclick="openApp('Podcasts', 'https://www.google.com/podcasts')"><img src="https://cdn-icons-png.flaticon.com/512/2275/2275033.png"><span>Podcasts</span></div>
+        </div>
+        
+        <div class="page">
+            <div class="app" onclick="openApp('Subway Surfers', 'https://poki.com/en/g/subway-surfers')"><img src="https://img.poki.com/cdn-cgi/image/quality=78,width=600,height=600,fit=cover,f=auto/0f576e1a7428801d0a519894e6677f52.png"><span>Subway</span></div>
+            <div class="app" onclick="openApp('Temple Run', 'https://poki.com/en/g/temple-run-2')"><img src="https://img.poki.com/cdn-cgi/image/quality=78,width=600,height=600,fit=cover,f=auto/5e839e557602.png"><span>Temple Run</span></div>
+            <div class="app" onclick="openApp('Minecraft PC', 'https://classic.minecraft.net/')"><img src="https://cdn-icons-png.flaticon.com/512/6162/6162677.png"><span>MC PC</span></div>
+            <div class="app" onclick="openApp('Hill Climb', 'https://poki.com/en/g/hill-climb-racing-2')"><img src="https://cdn-icons-png.flaticon.com/512/3418/3418886.png"><span>Hill Climb</span></div>
+        </div>
+    </div>
+
+    <div class="dock">
+        <div class="app" onclick="openApp('Phone', 'tel:100')"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968841.png"></div>
+        <div class="app" onclick="openApp('Safari', 'https://www.google.com/webhp?igu=1')"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968866.png"></div>
+        <div class="app" onclick="openApp('Messages', 'local_notes')"><img src="https://cdn-icons-png.flaticon.com/512/190/190411.png"></div>
+        <div class="app" onclick="openApp('Music', 'https://open.spotify.com/embed/playlist/37i9dQZF1DXcBWIGoYBM3M')"><img src="https://cdn-icons-png.flaticon.com/512/5968/5968771.png"></div>
+    </div>
+
+    <div id="appWindow" class="app-window">
+        <div class="app-header">
+            <h3 id="appTitle">App</h3>
+            <span onclick="closeApp()" style="color:#007aff; cursor:pointer; font-weight:bold;">Done</span>
+        </div>
+        <div id="appBody" style="height: 100%; overflow: auto;"></div>
+        <div class="home-bar" onclick="closeApp()"></div>
+    </div>
+
+    <script>
+        function updateTime() {
+            const now = new Date();
+            document.getElementById('time').innerText = now.getHours().toString().padStart(2, '0') + ":" + now.getMinutes().toString().padStart(2, '0');
+        }
+        setInterval(updateTime, 1000); updateTime();
+
+        function openApp(name, src) {
+            const win = document.getElementById('appWindow');
+            const body = document.getElementById('appBody');
+            document.getElementById('appTitle').innerText = name;
+            win.style.display = 'flex';
+            body.style.background = "white";
+
+            if(src === 'wallpaper_app') {
+                body.innerHTML = `
+                <div class="wallpaper-grid">
+                    <img src="https://images.unsplash.com/photo-1550684848-fac1c5b4e853" onclick="setW(this.src)">
+                    <img src="https://images.unsplash.com/photo-1579546123306-9e3eb6a3ef39" onclick="setW(this.src)">
+                    <img src="https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe" onclick="setW(this.src)">
+                    <img src="https://images.unsplash.com/photo-1557683316-973673baf926" onclick="setW(this.src)">
+                </div>`;
+            } else if(src === 'local_settings') {
+                body.innerHTML = `<div style="padding:20px;"><h3>Settings</h3><p>Upload Custom Wallpaper:</p><input type="file" onchange="readW(this)"><br><br><p>Version: iOS 17.0</p></div>`;
+            } else if(src === 'local_notes') {
+                body.innerHTML = `<textarea style="width:100%; height:80%; padding:20px; border:none; font-size:20px;" placeholder="Likhein..."></textarea>`;
+            } else {
+                body.innerHTML = `<iframe src="${src}"></iframe>`;
+            }
+        }
+
+        function closeApp() { document.getElementById('appWindow').style.display = 'none'; }
+        
+        function setW(url) { document.body.style.setProperty('--bg-image', `url(${url})`); closeApp(); }
+        
+        function readW(input) {
+            if (input.files && input.files[0]) {
+                var reader = new FileReader();
+                reader.onload = function(e) { setW(e.target.result); };
+                reader.readAsDataURL(input.files[0]);
+            }
+        }
+    </script>
+</body>
+</html>
